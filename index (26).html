@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1b1d22">
+<title>Разрешённые работы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,400;0,500;0,600;1,400&family=Ruslan+Display&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1d22;--panel:#272c35;--gold:#f08a8c;--gold-soft:rgba(240,138,140,.18);--moss:#a8c0d8;--text:#cfd6dd;--muted:#8f98a6;--border:#3a3f48;--line:#6b5663;--err:#e0575a;--btn:#e8898b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{min-height:100vh;color:var(--text);background:var(--bg);font-family:"Palatino Linotype",Palatino,"PT Serif",serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(224,87,90,.12),transparent 55%),linear-gradient(180deg,#3a3f48 0%,#2e323a 30%,#25282f 65%,#1b1d22 100%)}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--line)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{0%{opacity:0;transform:translate(0,0)}50%{opacity:.55;transform:translate(-15px,-22px)}100%{opacity:0;transform:translate(-5px,-42px)}}
+.vignette{position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse 75% 65% at 50% 45%,transparent 45%,rgba(6,9,10,.55) 100%)}
+.fog-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;filter:blur(30px);mix-blend-mode:screen;opacity:.85}
+.fog-1{background:radial-gradient(ellipse 55% 35% at 20% 30%,rgba(215,226,224,.07),transparent 70%)}
+.fog-2{background:radial-gradient(ellipse 45% 30% at 80% 65%,rgba(240,138,140,.06),transparent 70%)}
+.fog-3{background:radial-gradient(ellipse 60% 40% at 55% 90%,rgba(168,192,216,.08),transparent 70%)}
+.firefly{position:fixed;width:2px;height:2px;background:var(--gold);opacity:0;animation:drift 10s ease-in-out infinite;pointer-events:none;z-index:1;box-shadow:0 0 6px 1px rgba(240,138,140,.6)}
+.gf1{top:20%;left:75%}.gf2{top:60%;left:85%;animation-delay:2.5s}.gf3{top:35%;left:90%;animation-delay:5s}.gf4{top:75%;left:65%;animation-delay:7.5s}
+.page-loader{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#3a3f48,#2e323a 30%,#25282f 65%,#1b1d22);transition:opacity .5s,visibility .5s}
+.page-loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-ring{width:46px;height:46px;border-radius:50%;border:1px solid rgba(240,138,140,.25);border-top-color:var(--gold);box-shadow:0 0 18px -6px rgba(240,138,140,.6);animation:spin 1.4s linear infinite}
+
+main{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:40px 12px 60px}
+.adm-card{position:relative;padding:22px 16px 14px;border-radius:26px;background:linear-gradient(165deg,#3a242b,#1b1d22 70%);border:1px solid rgba(224,87,90,.55);box-shadow:0 0 26px -12px rgba(224,87,90,.45)}
+.adm-title{margin:0;text-align:center;font:400 23px "Ruslan Display","Cormorant Infant",serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);text-shadow:0 0 12px rgba(240,138,140,.3)}
+.adm-count{display:inline-block;margin-left:10px;padding:2px 10px;vertical-align:middle;font:12px "PT Mono",monospace;letter-spacing:0;color:var(--gold);border:1px solid rgba(240,138,140,.4);border-radius:999px;background:rgba(240,138,140,.08);text-shadow:none}
+.adm-line{height:1px;width:44%;margin:10px auto 14px;background:linear-gradient(90deg,transparent,var(--err),transparent)}
+.adm-empty{margin:4px 0 6px;text-align:center;font-style:italic;font-size:14px;color:var(--muted)}
+.adm-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:8px;padding:12px 14px;border-radius:18px;background:rgba(27,29,34,.55);border:1px solid rgba(224,87,90,.35);cursor:pointer;transition:border-color .2s,background .2s}
+.adm-row:hover{border-color:rgba(240,138,140,.6);background:rgba(240,138,140,.05)}
+.adm-who{display:flex;flex-direction:column;min-width:0}
+.adm-name{font-size:17px;overflow-wrap:anywhere}
+.adm-id{font:11px "PT Mono",monospace;letter-spacing:.06em;color:var(--muted)}
+.adm-tag{padding:4px 12px;font:10px "PT Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px}
+.adm-tag.approved{color:var(--gold);border-color:var(--gold-soft);background:var(--gold-soft)}
+.adm-tag.pending{color:var(--moss);border-color:var(--moss);background:rgba(168,192,216,.1)}
+
+.modal-backdrop{position:fixed;inset:0;z-index:1000;display:none;align-items:flex-start;justify-content:center;padding:24px 16px;overflow-y:auto;background:rgba(6,10,11,.88);backdrop-filter:blur(6px)}
+.modal-backdrop.open{display:flex;animation:fadeIn .2s ease}
+.task-modal{position:relative;width:100%;max-width:560px;margin:auto 0;padding:28px 22px 22px;flex-shrink:0;overflow-x:hidden;background:linear-gradient(180deg,#272c35f2,#1f232af2);border:1px solid var(--line);border-radius:32px;box-shadow:0 30px 80px -30px rgba(0,0,0,.85)}
+.modal-close{position:absolute;top:14px;right:18px;z-index:3;padding:6px;font-size:22px;line-height:1;cursor:pointer;color:var(--muted);background:none;border:none}
+.modal-close:hover{color:var(--gold)}
+.modal-eyebrow{margin-bottom:4px;font:10px "PT Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--moss)}
+.modal-title{margin:0 0 14px;padding-right:26px;font:400 24px/1.15 "Ruslan Display","Cormorant Infant",serif;letter-spacing:.04em;color:#dfe8f2;text-shadow:0 0 14px rgba(168,192,216,.5)}
+.report-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px;padding-bottom:10px;font:11px "PT Mono",monospace;color:var(--muted);border-bottom:1px solid var(--border)}
+.report-meta b{color:var(--moss);font-weight:400}
+.report-answer-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 6px;padding-top:12px;border-top:1px solid var(--border);font:10px "PT Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--moss)}
+.report-words{padding:3px 10px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:999px}
+.report-words b{color:var(--gold);font-weight:400}
+.report-answer{margin:0 0 14px;white-space:pre-line;overflow-wrap:anywhere;font:17px/1.7 "Cormorant Infant","Palatino Linotype",serif;color:var(--text)}
+.img-preview{display:block;max-width:100%;max-height:240px;margin:0 0 12px;cursor:zoom-in;border:1px solid var(--border);border-radius:14px}
+.rev-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.adm-btn{min-height:38px;padding:6px 14px;cursor:pointer;font:italic 15px "Cormorant Infant","Palatino Linotype",serif;color:var(--btn);background:rgba(27,29,34,.4);border:1px solid rgba(232,137,139,.55);border-radius:999px;transition:background .25s,border-color .25s}
+.adm-btn:hover{background:rgba(232,137,139,.12);border-color:var(--btn)}
+.adm-btn:disabled{opacity:.3;cursor:default}
+.rev-pos{font:12px "PT Mono",monospace;letter-spacing:.1em;color:var(--muted)}
+.image-viewer{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;background:rgba(6,10,11,.96)}
+.image-viewer.open{display:flex}
+.image-viewer img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
+.image-viewer-close{position:absolute;top:16px;right:20px;padding:8px 12px;font-size:28px;line-height:1;cursor:pointer;color:var(--muted);background:none;border:none}
+@media (max-width:640px){
+ .fog-2,.fog-3,.firefly{display:none}
+ .adm-title{font-size:19px}.adm-count{margin-left:6px;padding:1px 8px;font-size:11px}
+ .adm-row{flex-direction:column;align-items:stretch;gap:8px}
+ .adm-row .adm-tag{align-self:flex-start}
+ .task-modal{padding:22px 16px 16px;border-radius:24px}.modal-title{font-size:20px}
+ .modal-backdrop{padding:12px;align-items:center}
+}
+@media (prefers-reduced-motion:reduce){.firefly,.loader-ring{animation:none}}
+</style>
+</head>
+<body>
+<span class="fog-layer fog-1"></span><span class="fog-layer fog-2"></span><span class="fog-layer fog-3"></span>
+<span class="firefly gf1"></span><span class="firefly gf2"></span><span class="firefly gf3"></span><span class="firefly gf4"></span>
+<div class="vignette"></div>
+<div class="page-loader" id="pageLoader"><div class="loader-ring"></div></div>
+
+<main><section class="adm-card" id="card"></section></main>
+
+<div class="modal-backdrop" id="mb"><div class="task-modal"><button class="modal-close" id="mc">✕</button><div id="mbody"></div></div></div>
+<div class="image-viewer" id="iv"><button class="image-viewer-close" id="ivc">✕</button><img id="ivi" src="" alt=""></div>
+
+<script>
+// ===== НАСТРОЙКИ =====
+window.WORKS_CONFIG = {
+  title: "Разрешённые работы",
+  hint: "Авторы этих работ разрешили показать их в блоге с итогами."
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+(function(){
+"use strict";
+var C=window.WORKS_CONFIG||{},list=[];
+var STATUS={approved:"принято",pending:"на проверке"};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var safe=function(u){return /^https?:\/\//i.test(u)?u:""};
+var when=function(s){return s.at?new Date(s.at).toLocaleString("ru-RU"):"—"};
+var words=function(s){return (String(s||"").match(/[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu)||[]).length};
+document.title=C.title||"Работы";
+
+var card=$("card");
+function build(){
+card.innerHTML='<h3 class="adm-title">'+esc(C.title)+'<span class="adm-count">'+list.length+'</span></h3><div class="adm-line"></div>'+
+ '<p class="adm-empty">'+esc(C.hint||"")+'</p>'+(list.length?"":'<p class="adm-empty">Пока никого.</p>');
+list.forEach(function(s,i){
+  var st=s.status||"approved";
+  var row=document.createElement("div");
+  row.className="adm-row";
+  row.innerHTML='<div class="adm-who"><span class="adm-name">'+esc(s.author)+""+'</span><span class="adm-id">'+esc(s.tname)+" · "+when(s)+'</span></div><div class="adm-acts"><span class="adm-tag '+esc(st)+'">'+esc(STATUS[st]||st)+'</span></div>';
+  row.onclick=function(){openAt(i)};
+  card.appendChild(row);
+});
+}
+
+var idx=-1;
+function openAt(i){
+  idx=i;var s=list[i];
+  var imgs=(s.images||[]).map(safe).filter(Boolean).map(function(u){return '<img class="img-preview" src="'+esc(u)+'" alt="">'}).join("");
+  $("mbody").innerHTML=
+   (list.length>1?'<div class="rev-nav"><button class="adm-btn" id="pv"'+(i<=0?" disabled":"")+'>‹</button><span class="rev-pos">'+(i+1)+" / "+list.length+'</span><button class="adm-btn" id="nx"'+(i>=list.length-1?" disabled":"")+'>›</button></div>':"")+
+   '<div class="modal-eyebrow">Работа</div><h3 class="modal-title">'+esc(s.tname)+'</h3>'+
+   '<div class="report-meta"><span><b>Кто:</b> '+esc(s.author)+""+'</span><span><b>Отправлено:</b> '+when(s)+'</span></div>'+
+   imgs+
+   (s.answer?'<div class="report-answer-head"><span>Ответ</span><span class="report-words">слов: <b>'+words(s.answer)+'</b></span></div><p class="report-answer">'+esc(s.answer)+'</p>':"");
+  var p=$("pv"),n=$("nx");
+  if(p)p.onclick=function(){openAt(idx-1)};
+  if(n)n.onclick=function(){openAt(idx+1)};
+  Array.prototype.forEach.call($("mbody").querySelectorAll("img.img-preview"),function(im){
+    im.onclick=function(e){e.stopPropagation();$("ivi").src=im.src;$("iv").classList.add("open")};
+  });
+  $("mb").classList.add("open");
+  $("mb").querySelector(".task-modal").scrollTop=0;
+}
+function closeM(){$("mb").classList.remove("open")}
+$("mc").onclick=closeM;
+$("mb").onclick=function(e){if(e.target.id==="mb")closeM()};
+$("iv").onclick=function(){$("iv").classList.remove("open")};
+$("ivc").onclick=function(){$("iv").classList.remove("open")};
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){if($("iv").classList.contains("open"))$("iv").classList.remove("open");else closeM();return}
+  if($("mb").classList.contains("open")&&!$("iv").classList.contains("open")){
+    if(e.key==="ArrowLeft"&&idx>0)openAt(idx-1);
+    if(e.key==="ArrowRight"&&idx<list.length-1)openAt(idx+1);
+  }
+});
+function done(){var l=$("pageLoader");if(l){l.classList.add("hide");setTimeout(function(){l.remove()},600)}}
+function fail(){card.innerHTML='<h3 class="adm-title">'+esc(C.title)+'</h3><div class="adm-line"></div><p class="adm-empty">Не удалось загрузить работы.</p>';done()}
+if(!window.sb){fail()}else{
+  window.sb.rpc("public_allowed_works").then(function(r){
+    if(r.error){console.error(r.error);return fail()}
+    list=r.data||[];build();done();
+  },fail);
+}
+setTimeout(done,10000);
+})();
+</script>
+</body>
+</html>
