@@ -37,14 +37,38 @@ main{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:40px 12px
 .adm-count{display:inline-block;margin-left:10px;padding:2px 10px;vertical-align:middle;font:12px "PT Mono",monospace;letter-spacing:0;color:var(--gold);border:1px solid rgba(240,138,140,.4);border-radius:999px;background:rgba(240,138,140,.08);text-shadow:none}
 .adm-line{height:1px;width:44%;margin:10px auto 14px;background:linear-gradient(90deg,transparent,var(--err),transparent)}
 .adm-empty{margin:4px 0 6px;text-align:center;font-style:italic;font-size:14px;color:var(--muted)}
-.adm-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:8px;padding:12px 14px;border-radius:18px;background:rgba(27,29,34,.55);border:1px solid rgba(224,87,90,.35);cursor:pointer;transition:border-color .2s,background .2s}
+.adm-row{display:flex;align-items:center;gap:12px;margin-top:8px;padding:12px 14px;border-radius:18px;background:rgba(27,29,34,.55);border:1px solid rgba(224,87,90,.35);cursor:pointer;transition:border-color .2s,background .2s,opacity .2s}
 .adm-row:hover{border-color:rgba(240,138,140,.6);background:rgba(240,138,140,.05)}
-.adm-who{display:flex;flex-direction:column;min-width:0}
+.adm-row.done{opacity:.5}
+.adm-row.done:hover{opacity:.85}
+.adm-who{flex:1;display:flex;flex-direction:column;min-width:0}
 .adm-name{font-size:17px;overflow-wrap:anywhere}
 .adm-id{font:11px "PT Mono",monospace;letter-spacing:.06em;color:var(--muted)}
-.adm-tag{padding:4px 12px;font:10px "PT Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px}
+.adm-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.adm-tag{padding:4px 12px;font:10px "PT Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
 .adm-tag.approved{color:var(--gold);border-color:var(--gold-soft);background:var(--gold-soft)}
 .adm-tag.pending{color:var(--moss);border-color:var(--moss);background:rgba(168,192,216,.1)}
+.adm-tag.inart{color:var(--moss);border-color:var(--moss);background:rgba(168,192,216,.1)}
+.mk{flex:0 0 auto;display:flex;align-items:center;cursor:pointer;padding:4px}
+.mk input{width:22px;height:22px;margin:0;cursor:pointer;accent-color:var(--gold)}
+
+.rep-tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 12px;padding:14px;border-radius:20px;background:rgba(27,29,34,.55);border:1px solid rgba(224,87,90,.28)}
+.rep-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rep-search{grid-column:1 / -1}
+.rep-lbl{font:10px "PT Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--moss)}
+.rep-ctl{width:100%;min-height:44px;padding:10px 16px;font:16px "PT Serif",serif;color:var(--text);background-color:rgba(27,29,34,.85);border:1px solid rgba(240,138,140,.3);border-radius:999px;text-overflow:ellipsis;transition:border-color .2s,box-shadow .2s}
+.rep-ctl:hover{border-color:rgba(240,138,140,.55)}
+.rep-ctl:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,138,140,.14),0 0 18px -6px rgba(240,138,140,.5)}
+select.rep-ctl{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%23f08a8c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+select.rep-ctl option{background:#23272e;color:var(--text)}
+input.rep-ctl{padding-left:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7' fill='none' stroke='%238f98a6' stroke-width='2'/%3E%3Cpath d='M20 20l-4-4' stroke='%238f98a6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:16px center}
+input.rep-ctl::placeholder{color:var(--muted);font-style:italic}
+.stat-line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:0 2px 6px;font:11px "PT Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stat-line b{color:var(--gold);font-weight:400}
+.adm-btn{min-height:38px;padding:6px 14px;cursor:pointer;font:italic 15px "Cormorant Infant","Palatino Linotype",serif;color:var(--btn);background:rgba(27,29,34,.4);border:1px solid rgba(232,137,139,.55);border-radius:999px;transition:background .25s,border-color .25s}
+.adm-btn:hover{background:rgba(232,137,139,.12);border-color:var(--btn)}
+.adm-btn.gold{background:rgba(232,137,139,.2);color:#ffb5b7}
+.adm-btn.small{min-height:30px;padding:3px 12px;font-size:14px}
 
 .modal-backdrop{position:fixed;inset:0;z-index:1000;display:none;align-items:flex-start;justify-content:center;padding:24px 16px;overflow-y:auto;background:rgba(6,10,11,.88);backdrop-filter:blur(6px)}
 .modal-backdrop.open{display:flex;animation:fadeIn .2s ease}
@@ -53,6 +77,12 @@ main{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:40px 12px
 .modal-close:hover{color:var(--gold)}
 .modal-eyebrow{margin-bottom:4px;font:10px "PT Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--moss)}
 .modal-title{margin:0 0 14px;padding-right:26px;font:400 24px/1.15 "Ruslan Display","Cormorant Infant",serif;letter-spacing:.04em;color:#dfe8f2;text-shadow:0 0 14px rgba(168,192,216,.5)}
+.lore-text{margin:0 0 14px;font:17px/1.7 "Cormorant Infant","Palatino Linotype",serif;overflow-wrap:anywhere}
+.modal-req{white-space:pre-line;color:var(--text)}
+.modal-req em{font-style:italic;color:#e8ecf1}
+.t-pink{color:#f3b0b2;text-shadow:0 0 12px rgba(240,138,140,.35)}
+.t-blue{color:var(--moss);text-shadow:0 0 12px rgba(168,192,216,.3)}
+.link-red{color:var(--gold);text-decoration:underline;text-decoration-color:rgba(240,138,140,.5);text-underline-offset:3px}
 .report-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px;padding-bottom:10px;font:11px "PT Mono",monospace;color:var(--muted);border-bottom:1px solid var(--border)}
 .report-meta b{color:var(--moss);font-weight:400}
 .report-answer-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 6px;padding-top:12px;border-top:1px solid var(--border);font:10px "PT Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--moss)}
@@ -60,17 +90,7 @@ main{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:40px 12px
 .report-words b{color:var(--gold);font-weight:400}
 .report-answer{margin:0 0 14px;white-space:pre-line;overflow-wrap:anywhere;font:17px/1.7 "Cormorant Infant","Palatino Linotype",serif;color:var(--text)}
 .img-preview{display:block;max-width:100%;max-height:240px;margin:0 0 12px;cursor:zoom-in;border:1px solid var(--border);border-radius:14px}
-.lore-text{margin:0 0 14px;font:17px/1.7 "Cormorant Infant","Palatino Linotype",serif;overflow-wrap:anywhere}
-.modal-req{white-space:pre-line;color:var(--text)}
-.modal-req em{font-style:italic;color:#e8ecf1}
-.t-pink{color:#f3b0b2;text-shadow:0 0 12px rgba(240,138,140,.35)}
-.t-blue{color:var(--moss);text-shadow:0 0 12px rgba(168,192,216,.3)}
-.link-red{color:var(--gold);text-decoration:underline;text-decoration-color:rgba(240,138,140,.5);text-underline-offset:3px}
-.rev-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.adm-btn{min-height:38px;padding:6px 14px;cursor:pointer;font:italic 15px "Cormorant Infant","Palatino Linotype",serif;color:var(--btn);background:rgba(27,29,34,.4);border:1px solid rgba(232,137,139,.55);border-radius:999px;transition:background .25s,border-color .25s}
-.adm-btn:hover{background:rgba(232,137,139,.12);border-color:var(--btn)}
-.adm-btn:disabled{opacity:.3;cursor:default}
-.rev-pos{font:12px "PT Mono",monospace;letter-spacing:.1em;color:var(--muted)}
+.mark-btn{width:100%;margin-top:6px}
 .image-viewer{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;background:rgba(6,10,11,.96)}
 .image-viewer.open{display:flex}
 .image-viewer img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
@@ -78,8 +98,9 @@ main{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:40px 12px
 @media (max-width:640px){
  .fog-2,.fog-3,.firefly{display:none}
  .adm-title{font-size:19px}.adm-count{margin-left:6px;padding:1px 8px;font-size:11px}
- .adm-row{flex-direction:column;align-items:stretch;gap:8px}
- .adm-row .adm-tag{align-self:flex-start}
+ .rep-tools{grid-template-columns:1fr;padding:12px}
+ .adm-row{flex-wrap:wrap}
+ .adm-acts{width:100%;justify-content:flex-start}
  .task-modal{padding:22px 16px 16px;border-radius:24px}.modal-title{font-size:20px}
  .modal-backdrop{padding:12px;align-items:center}
 }
@@ -98,7 +119,6 @@ main{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:40px 12px
 <div class="image-viewer" id="iv"><button class="image-viewer-close" id="ivc">✕</button><img id="ivi" src="" alt=""></div>
 
 <script>
-// ===== НАСТРОЙКИ =====
 window.WORKS_CONFIG = {
   title: "Разрешённые работы",
   hint: "Авторы этих работ разрешили показать их в блоге с итогами."
@@ -109,7 +129,7 @@ window.WORKS_CONFIG = {
 <script>
 (function(){
 "use strict";
-var C=window.WORKS_CONFIG||{},list=[];
+var C=window.WORKS_CONFIG||{},all=[],view=[],cur=null;
 var STATUS={approved:"принято",pending:"на проверке"};
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -120,57 +140,140 @@ var rich=function(s){return esc(s)
  .replace(/\*(.+?)\*/g,"<em>$1</em>")};
 var safe=function(u){return /^https?:\/\//i.test(u)?u:""};
 var when=function(s){return s.at?new Date(s.at).toLocaleString("ru-RU"):"—"};
+var time=function(s){return s.at?new Date(s.at).getTime():0};
 var words=function(s){return (String(s||"").match(/[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu)||[]).length};
 document.title=C.title||"Работы";
 
-var card=$("card");
-function build(){
-card.innerHTML='<h3 class="adm-title">'+esc(C.title)+'<span class="adm-count">'+list.length+'</span></h3><div class="adm-line"></div>'+
- '<p class="adm-empty">'+esc(C.hint||"")+'</p>'+(list.length?"":'<p class="adm-empty">Пока никого.</p>');
-list.forEach(function(s,i){
-  var st=s.status||"approved";
-  var row=document.createElement("div");
-  row.className="adm-row";
-  row.innerHTML='<div class="adm-who"><span class="adm-name">'+esc(s.author)+""+'</span><span class="adm-id">'+esc(s.tname)+" · "+when(s)+'</span></div><div class="adm-acts"><span class="adm-tag '+esc(st)+'">'+esc(STATUS[st]||st)+'</span></div>';
-  row.onclick=function(){openAt(i)};
-  card.appendChild(row);
-});
+var MK="works_in_article";
+var marks={};
+try{(JSON.parse(localStorage.getItem(MK)||"[]")).forEach(function(k){marks[k]=1})}catch(e){}
+function saveMarks(){try{localStorage.setItem(MK,JSON.stringify(Object.keys(marks)))}catch(e){}}
+var keyOf=function(s){return (s.uid||"")+"|"+s.task};
+var isMarked=function(s){return !!marks[keyOf(s)]};
+var markMode=function(){return location.hash==="#mark"};
+function toggle(s){var k=keyOf(s);if(marks[k])delete marks[k];else marks[k]=1;saveMarks()}
+
+var F={q:"",task:"",mark:"all",sort:"new"};
+function byOrd(a,b){return (a.ord||999)-(b.ord||999)||String(a.tname).localeCompare(String(b.tname))}
+var SORTS={
+ "new":function(a,b){return time(b)-time(a)},
+ "old":function(a,b){return time(a)-time(b)},
+ "task":function(a,b){return byOrd(a,b)||String(a.author).localeCompare(String(b.author))||time(a)-time(b)},
+ "user":function(a,b){return String(a.author).localeCompare(String(b.author))||byOrd(a,b)||time(a)-time(b)}
+};
+function compute(){
+  var q=F.q.trim().toLowerCase();
+  view=all.filter(function(s){
+    if(F.task&&s.task!==F.task)return false;
+    if(markMode()){
+      if(F.mark==="todo"&&isMarked(s))return false;
+      if(F.mark==="done"&&!isMarked(s))return false;
+    }
+    return !q||String(s.author||"").toLowerCase().indexOf(q)>=0||String(s.uid||"").indexOf(q)>=0||
+      String(s.tname||"").toLowerCase().indexOf(q)>=0||String(s.answer||"").toLowerCase().indexOf(q)>=0;
+  }).sort(SORTS[F.sort]);
 }
 
-var idx=-1;
-function openAt(i){
-  idx=i;var s=list[i];
+var card=$("card"),rows=null,stat=null,titleCnt=null;
+function build(){
+  var tasks={},tl=[];
+  all.forEach(function(s){if(!tasks[s.task]){tasks[s.task]=1;tl.push(s)}});
+  tl.sort(byOrd);
+  var mm=markMode();
+  card.innerHTML='<h3 class="adm-title">'+esc(C.title)+'<span class="adm-count" id="tcnt">0</span></h3><div class="adm-line"></div>'+
+   '<p class="adm-empty">'+esc(C.hint||"")+'</p>'+
+   '<div class="rep-tools">'+
+    '<label class="rep-field"><span class="rep-lbl">Задание</span><select class="rep-ctl" id="fTask"><option value="">Все задания</option>'+
+      tl.map(function(s){return '<option value="'+esc(s.task)+'">'+esc(s.tname)+'</option>'}).join("")+'</select></label>'+
+    '<label class="rep-field"><span class="rep-lbl">Сортировка</span><select class="rep-ctl" id="fSort">'+
+      '<option value="new">Сначала новые</option><option value="old">Сначала старые</option>'+
+      '<option value="task">По заданиям</option><option value="user">По авторам (А–Я)</option></select></label>'+
+    (mm?'<label class="rep-field"><span class="rep-lbl">В статье</span><select class="rep-ctl" id="fMark"><option value="all">Все</option><option value="todo">Ещё не добавлены</option><option value="done">Уже добавлены</option></select></label>':'')+
+    '<label class="rep-field rep-search"><span class="rep-lbl">Поиск</span><input class="rep-ctl" id="fQ" type="text" autocomplete="off" placeholder="Имя, ID, задание или текст"></label>'+
+   '</div>'+
+   (mm?'<div class="stat-line"><span id="stat"></span><button class="adm-btn small" id="clr">Снять все отметки</button></div>':'')+
+   '<div id="rows"></div>';
+  rows=$("rows");stat=$("stat");titleCnt=$("tcnt");
+  $("fTask").value=F.task;$("fSort").value=F.sort;$("fQ").value=F.q;
+  if(mm)$("fMark").value=F.mark;
+  $("fTask").onchange=function(e){F.task=e.target.value;paint()};
+  $("fSort").onchange=function(e){F.sort=e.target.value;paint()};
+  $("fQ").oninput=function(e){F.q=e.target.value;paint()};
+  if(mm){
+    $("fMark").onchange=function(e){F.mark=e.target.value;paint()};
+    $("clr").onclick=function(){
+      if(!confirm("Снять отметки со всех работ?"))return;
+      marks={};saveMarks();paint();
+    };
+  }
+}
+
+function paint(){
+  compute();
+  var mm=markMode();
+  titleCnt.textContent=view.length===all.length?all.length:view.length+" / "+all.length;
+  if(stat){
+    var n=all.filter(isMarked).length;
+    stat.innerHTML='в статье: <b>'+n+'</b> из <b>'+all.length+'</b>';
+  }
+  if(!view.length){rows.innerHTML='<p class="adm-empty">'+(all.length?"Ничего не найдено.":"Пока никого.")+'</p>';return}
+  rows.innerHTML="";
+  view.forEach(function(s){
+    var m=isMarked(s);
+    var st=s.status||"approved";
+    var row=document.createElement("div");
+    row.className="adm-row"+(mm&&m?" done":"");
+    row.innerHTML=(mm?'<label class="mk" title="Добавлено в статью"><input type="checkbox"'+(m?" checked":"")+'></label>':"")+
+      '<div class="adm-who"><span class="adm-name">'+esc(s.author)+'</span><span class="adm-id">'+esc(s.tname)+" · "+when(s)+'</span></div>'+
+      '<div class="adm-acts">'+(mm&&m?'<span class="adm-tag inart">в статье</span>':"")+'<span class="adm-tag '+esc(st)+'">'+esc(STATUS[st]||st)+'</span></div>';
+    row.onclick=function(){openWork(s)};
+    if(mm){
+      var mk=row.querySelector(".mk");
+      mk.onclick=function(e){e.stopPropagation()};
+      mk.querySelector("input").onchange=function(){toggle(s);paint()};
+    }
+    rows.appendChild(row);
+  });
+}
+
+function openWork(s){
+  cur=s;
   var imgs=(s.images||[]).map(safe).filter(Boolean).map(function(u){return '<img class="img-preview" src="'+esc(u)+'" alt="">'}).join("");
+  var mm=markMode();
   $("mbody").innerHTML=
-      '<div class="modal-eyebrow">Работа</div><h3 class="modal-title">'+esc(s.tname)+'</h3>'+
+   '<div class="modal-eyebrow">Работа</div><h3 class="modal-title">'+esc(s.tname)+'</h3>'+
    '<p class="lore-text modal-req">'+rich(s.req||"Условие не указано.")+'</p>'+
    '<div class="report-meta"><span><b>Автор:</b> '+esc(s.author)+(s.uid?" ["+esc(s.uid)+"]":"")+'</span></div>'+
    imgs+
-   (s.answer?'<div class="report-answer-head"><span>Ответ</span><span class="report-words">слов: <b>'+words(s.answer)+'</b></span></div><p class="report-answer">'+esc(s.answer)+'</p>':"");
+   (s.answer?'<div class="report-answer-head"><span>Ответ</span><span class="report-words">слов: <b>'+words(s.answer)+'</b></span></div><p class="report-answer">'+esc(s.answer)+'</p>':"")+
+   (mm?'<button class="adm-btn mark-btn'+(isMarked(s)?"":" gold")+'" id="mkb">'+(isMarked(s)?"Снять отметку «в статье»":"Отметить: добавлено в статью")+'</button>':"");
   Array.prototype.forEach.call($("mbody").querySelectorAll("img.img-preview"),function(im){
     im.onclick=function(e){e.stopPropagation();$("ivi").src=im.src;$("iv").classList.add("open")};
   });
+  if(mm)$("mkb").onclick=function(){toggle(s);paint();openWork(s)};
   $("mb").classList.add("open");
   $("mb").querySelector(".task-modal").scrollTop=0;
 }
-function closeM(){$("mb").classList.remove("open")}
+function closeM(){$("mb").classList.remove("open");cur=null}
 $("mc").onclick=closeM;
 $("mb").onclick=function(e){if(e.target.id==="mb")closeM()};
 $("iv").onclick=function(){$("iv").classList.remove("open")};
 $("ivc").onclick=function(){$("iv").classList.remove("open")};
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){if($("iv").classList.contains("open"))$("iv").classList.remove("open");else closeM();return}
-  if($("mb").classList.contains("open")&&!$("iv").classList.contains("open")){
-    if(e.key==="ArrowLeft"&&idx>0)openAt(idx-1);
-    if(e.key==="ArrowRight"&&idx<list.length-1)openAt(idx+1);
+  if(cur&&!$("iv").classList.contains("open")&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){
+    var i=view.indexOf(cur),j=i+(e.key==="ArrowLeft"?-1:1);
+    if(i>=0&&view[j])openWork(view[j]);
   }
 });
+window.addEventListener("hashchange",function(){if(all.length){closeM();build();paint()}});
+
 function done(){var l=$("pageLoader");if(l){l.classList.add("hide");setTimeout(function(){l.remove()},600)}}
 function fail(){card.innerHTML='<h3 class="adm-title">'+esc(C.title)+'</h3><div class="adm-line"></div><p class="adm-empty">Не удалось загрузить работы.</p>';done()}
 if(!window.sb){fail()}else{
   window.sb.rpc("public_allowed_works").then(function(r){
     if(r.error){console.error(r.error);return fail()}
-    list=r.data||[];build();done();
+    all=r.data||[];build();paint();done();
   },fail);
 }
 setTimeout(done,10000);
