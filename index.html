@@ -60,6 +60,12 @@ main{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:40px 12px
 .report-words b{color:var(--gold);font-weight:400}
 .report-answer{margin:0 0 14px;white-space:pre-line;overflow-wrap:anywhere;font:17px/1.7 "Cormorant Infant","Palatino Linotype",serif;color:var(--text)}
 .img-preview{display:block;max-width:100%;max-height:240px;margin:0 0 12px;cursor:zoom-in;border:1px solid var(--border);border-radius:14px}
+.lore-text{margin:0 0 14px;font:17px/1.7 "Cormorant Infant","Palatino Linotype",serif;overflow-wrap:anywhere}
+.modal-req{white-space:pre-line;color:var(--text)}
+.modal-req em{font-style:italic;color:#e8ecf1}
+.t-pink{color:#f3b0b2;text-shadow:0 0 12px rgba(240,138,140,.35)}
+.t-blue{color:var(--moss);text-shadow:0 0 12px rgba(168,192,216,.3)}
+.link-red{color:var(--gold);text-decoration:underline;text-decoration-color:rgba(240,138,140,.5);text-underline-offset:3px}
 .rev-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .adm-btn{min-height:38px;padding:6px 14px;cursor:pointer;font:italic 15px "Cormorant Infant","Palatino Linotype",serif;color:var(--btn);background:rgba(27,29,34,.4);border:1px solid rgba(232,137,139,.55);border-radius:999px;transition:background .25s,border-color .25s}
 .adm-btn:hover{background:rgba(232,137,139,.12);border-color:var(--btn)}
@@ -107,6 +113,11 @@ var C=window.WORKS_CONFIG||{},list=[];
 var STATUS={approved:"принято",pending:"на проверке"};
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var rich=function(s){return esc(s)
+ .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a class="link-red" href="$2" target="_blank" rel="noopener">$1</a>')
+ .replace(/\*\*(.+?)\*\*/g,'<span class="t-pink">$1</span>')
+ .replace(/==(.+?)==/g,'<span class="t-blue">$1</span>')
+ .replace(/\*(.+?)\*/g,"<em>$1</em>")};
 var safe=function(u){return /^https?:\/\//i.test(u)?u:""};
 var when=function(s){return s.at?new Date(s.at).toLocaleString("ru-RU"):"—"};
 var words=function(s){return (String(s||"").match(/[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu)||[]).length};
@@ -131,14 +142,11 @@ function openAt(i){
   idx=i;var s=list[i];
   var imgs=(s.images||[]).map(safe).filter(Boolean).map(function(u){return '<img class="img-preview" src="'+esc(u)+'" alt="">'}).join("");
   $("mbody").innerHTML=
-   (list.length>1?'<div class="rev-nav"><button class="adm-btn" id="pv"'+(i<=0?" disabled":"")+'>‹</button><span class="rev-pos">'+(i+1)+" / "+list.length+'</span><button class="adm-btn" id="nx"'+(i>=list.length-1?" disabled":"")+'>›</button></div>':"")+
-   '<div class="modal-eyebrow">Работа</div><h3 class="modal-title">'+esc(s.tname)+'</h3>'+
-   '<div class="report-meta"><span><b>Кто:</b> '+esc(s.author)+""+'</span><span><b>Отправлено:</b> '+when(s)+'</span></div>'+
+      '<div class="modal-eyebrow">Работа</div><h3 class="modal-title">'+esc(s.tname)+'</h3>'+
+   '<p class="lore-text modal-req">'+rich(s.req||"Условие не указано.")+'</p>'+
+   '<div class="report-meta"><span><b>Автор:</b> '+esc(s.author)+(s.uid?" ["+esc(s.uid)+"]":"")+'</span></div>'+
    imgs+
    (s.answer?'<div class="report-answer-head"><span>Ответ</span><span class="report-words">слов: <b>'+words(s.answer)+'</b></span></div><p class="report-answer">'+esc(s.answer)+'</p>':"");
-  var p=$("pv"),n=$("nx");
-  if(p)p.onclick=function(){openAt(idx-1)};
-  if(n)n.onclick=function(){openAt(idx+1)};
   Array.prototype.forEach.call($("mbody").querySelectorAll("img.img-preview"),function(im){
     im.onclick=function(e){e.stopPropagation();$("ivi").src=im.src;$("iv").classList.add("open")};
   });
